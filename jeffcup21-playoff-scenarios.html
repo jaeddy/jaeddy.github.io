@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jefferson Cup: Week 14 playoff scenarios</title>
+<meta name="claude:search" content="Interactive fantasy football playoff scenario explainer for the Jefferson Cup league, Week 14. Toggle three matchup results to see who takes the last two playoff spots, with all eight outcomes listed and tiebreaks by points for. Similar to a playoff picture or clinching scenarios calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f4ee;--ink:#17261d;--mut:#5b6b60;--card:#fff;--line:#d5dccf;--grass:#1f5d3a;--gold:#c8911a;--out:#a8392d;--inbg:#e0efe4;--outbg:#f6e3e0;--warn:#fbf0d3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a14;--ink:#e8efe9;--mut:#9fb0a5;--card:#1a261f;--line:#2f4034;--grass:#6cc58c;--gold:#e3b04a;--out:#e58a7e;--inbg:#1e3a29;--outbg:#3d2420;--warn:#3a3217}}
+:root[data-theme="dark"]{--bg:#111a14;--ink:#e8efe9;--mut:#9fb0a5;--card:#1a261f;--line:#2f4034;--grass:#6cc58c;--gold:#e3b04a;--out:#e58a7e;--inbg:#1e3a29;--outbg:#3d2420;--warn:#3a3217}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,5vw,42px);margin-bottom:8px}
+h2{font-size:24px;margin:44px 0 6px}
+p{max-width:68ch}.mut{color:var(--mut)}
+.lock{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:14px}
+.chip.g{background:var(--inbg);border-color:var(--grass)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.game{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:10px 0}
+.game button{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:10px 8px;cursor:pointer;text-align:center}
+.game button small{display:block;color:var(--mut);font-size:12px}
+.game button.on{border-color:var(--grass);background:var(--inbg);font-weight:700}
+.game button:focus-visible,.sc:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.game .vs{color:var(--mut);font-size:13px}
+.row{display:grid;grid-template-columns:28px 1fr 64px 80px;gap:8px;align-items:center;padding:10px 12px;border-radius:8px;margin:6px 0;border:1px solid var(--line)}
+.row.in{background:var(--inbg);border-color:var(--grass)}.row.out{background:var(--outbg);opacity:.9}
+.row .n{font-weight:700}.row .s{font-size:12px;color:var(--mut);display:block}
+.cut{height:0;border-top:3px dashed var(--gold);margin:8px 0;position:relative}
+.cut span{position:absolute;right:0;top:-12px;background:var(--card);padding:0 8px;font-size:12px;color:var(--gold);font-weight:700}
+.note{background:var(--warn);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr.sc{cursor:pointer}tr.sc:hover,tr.sc.cur{background:var(--inbg)}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;margin:1px 2px 1px 0;font-size:13px;background:var(--inbg);border:1px solid var(--grass)}
+.tag.pf{background:var(--warn);border-color:var(--gold)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.paths h3{margin:0 0 4px;font-size:17px}.paths p{margin:6px 0;font-size:14px}
+.pill{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px}
+.must{background:var(--inbg);color:var(--grass)}.long{background:var(--outbg);color:var(--out)}
+</style>
+</head>
+<body>
+<main>
+<h1>Jefferson Cup: who gets the last two playoff spots?</h1>
+<p>Six of twelve teams make the playoffs, ranked by record, then points for (PF). Four spots are already locked. Five teams are fighting for the other two, and only three Week 14 games decide it.</p>
+<div class="lock">
+  <span class="chip g">Clinched: SMALL ben JOHNSON (10-3)</span><span class="chip g">And Ohio (9-4)</span><span class="chip g">2 Balls 1 Phone (9-4)</span><span class="chip g">Wide Deceiver (9-4)</span>
+  <span class="chip">Eliminated: Are we the baddies?, Losers Die, Copilot Super Bowl (each can reach 5 wins at most)</span>
+</div>
+<p class="mut">Why the four are locked: the best a contender can finish is 8-6 (SIR), while the top four already have 9 wins. Why the three are out: they top out at 5 wins, and the weakest contender can reach 6.</p>
+
+<h2>Try it: pick the three results</h2>
+<p class="mut">Tap a winner in each game. The table shows the contenders ranked by final record, with PF as the tiebreak.</p>
+<div class="panel">
+  <div class="game" data-g="g1"><button data-v="SHE">HEY SHEEPY<small>6-7</small></button><span class="vs">vs</span><button data-v="EGB">Premature Egbukulation<small>5-8</small></button></div>
+  <div class="game" data-g="g2"><button data-v="SIR">SIR!! I Don’t Know You<small>7-6</small></button><span class="vs">vs</span><button data-v="TID">I put tidepods in my peptides<small>6-7</small></button></div>
+  <div class="game" data-g="g3"><button data-v="BOO">Booger Shough-a<small>6-7</small></button><span class="vs">vs</span><button data-v="2B">2 Balls 1 Phone<small>9-4, already in</small></button></div>
+  <div id="board"></div>
+  <div id="note" class="note"></div>
+</div>
+
+<h2>All eight outcomes</h2>
+<p class="mut">Three games with two results each gives eight scenarios. Tap a row to load it above. Amber tags mean the spot is settled by PF, not record.</p>
+<div class="panel wrap"><table id="tbl"><thead><tr><th>HEY SHEEPY vs Egbukulation</th><th>SIR vs tidepods</th><th>Booger vs 2 Balls</th><th>Playoff spots 5 and 6</th></tr></thead><tbody></tbody></table></div>
+
+<h2>What each team needs</h2>
+<div class="paths">
+  <div class="panel"><h3>Booger Shough-a <span class="pill must">Best shot</span></h3>
+  <p><b>Beat 2 Balls and it is in</b> in all four combinations of the other games. Its PF (1290.3) is at least 93 points above every team it could tie with at 7-7.</p>
+  <p>If it loses (6-8), the only route is SIR beating tidepods and Egbukulation beating Sheepy, then out-scoring Egbukulation’s final PF, which is 46.2 ahead today.</p></div>
+  <div class="panel"><h3>SIR!! I Don’t Know You <span class="pill must">Control own fate</span></h3>
+  <p><b>Beat tidepods and it is in</b> at 8-6. Nobody else can reach 8.</p>
+  <p>If it loses (7-7), it still gets in on PF if Egbukulation beats Sheepy (Booger then joins it, or SIR and tidepods fill both spots if Booger loses). It misses out if Sheepy and Booger both win, unless SIR passes Sheepy’s PF (5.8 pts back).</p></div>
+  <div class="panel"><h3>HEY SHEEPY <span class="pill must">Win and hope</span></h3>
+  <p><b>Must beat Egbukulation.</b> A loss is fatal, because Egbukulation leads Sheepy by 139.9 PF and gains on it with the win.</p>
+  <p>With a win: safe if SIR wins and Booger loses. If SIR wins and Booger wins, Sheepy needs to pass Booger’s PF (93.7 back). If SIR loses, Sheepy is in on PF in a 3- or 4-way tie, narrowly over SIR in the 4-way case.</p></div>
+  <div class="panel"><h3>I put tidepods in my peptides <span class="pill long">Long shot</span></h3>
+  <p><b>Must beat SIR.</b> A loss leaves it at 6-8 with the lowest PF of the group, so it is effectively out.</p>
+  <p>Cleanest path: Egbukulation beats Sheepy and 2 Balls beat Booger, which leaves SIR and tidepods alone at 7-7. Otherwise it needs a big PF win to pass SIR (32.2 back) and, in a 4-way tie, Sheepy too (38.4 back).</p></div>
+  <div class="panel"><h3>Premature Egbukulation <span class="pill long">Longest shot</span></h3>
+  <p>One path only: <b>Egbukulation beats Sheepy, SIR beats tidepods, and 2 Balls beat Booger.</b> That leaves SIR at 8-6 and four teams tied at 6-8 for the last spot.</p>
+  <p>Egbukulation has the top PF of the four (1336.5), so it wins that tiebreak unless Booger gains more than 46.2 PF on it in Week 14.</p></div>
+</div>
+
+<h2>Reading the tiebreaks</h2>
+<p>PF figures here are totals through Week 13. Week 14 scores add to them, so a margin of 5.8 (SIR vs Sheepy) can flip easily, while 90+ is hard to close in one week. Ties in a game are treated as impossible. If your league settles ties differently, the 7-7 cases could shift.</p>
+</main>
+<script>
+const T={SIR:{n:"SIR!! I Don’t Know You",w:7,pf:1190.8},BOO:{n:"Booger Shough-a",w:6,pf:1290.3},SHE:{n:"HEY SHEEPY",w:6,pf:1196.6},TID:{n:"I put tidepods in my peptides",w:6,pf:1158.6},EGB:{n:"Premature Egbukulation",w:5,pf:1336.5}};
+const st={g1:"SHE",g2:"SIR",g3:"BOO"};
+function calc(s){
+  const w={};for(const k in T)w[k]=T[k].w;
+  [s.g1,s.g2,s.g3].forEach(x=>{if(w[x]!==undefined)w[x]++});
+  const r=Object.keys(T).map(k=>({k,w:w[k],l:14-w[k],pf:T[k].pf})).sort((a,b)=>b.w-a.w||b.pf-a.pf);
+  const tie=r[1].w===r[2].w;
+  return{r,tie,gap:r[1].pf-r[2].pf,tiedKeys:r.filter(x=>x.w===r[1].w).map(x=>x.k)};
+}
+function board(){
+  const c=calc(st),b=document.getElementById("board");
+  let h="";
+  c.r.forEach((x,i)=>{
+    if(i===2)h+='<div class="cut"><span>playoff line</span></div>';
+    const tb=c.tiedKeys.includes(x.k)&&c.tie;
+    h+=`<div class="row ${i<2?"in":"out"}"><span class="n">${i<2?(i+5):"–"}</span><span>${T[x.k].n}<span class="s">${i<2?"In the playoffs":"Out"}${tb?" · tied on record, ranked by PF":""}</span></span><span>${x.w}-${x.l}</span><span>${x.pf.toFixed(1)} PF</span></div>`;
+  });
+  b.innerHTML=h;
+  const n=document.getElementById("note"),lo=c.r[1],hi=c.r[2];
+  n.textContent=c.tie?`Decided by PF: ${T[lo.k].n} is ahead of ${T[hi.k].n} by ${c.gap.toFixed(1)} points before Week 14 scores are added. Those scores could change it.`:"Decided by record alone. No tiebreak needed for the last spot.";
+  document.querySelectorAll(".game").forEach(g=>g.querySelectorAll("button").forEach(bt=>bt.classList.toggle("on",st[g.dataset.g]===bt.dataset.v)));
+  document.querySelectorAll("#tbl tr.sc").forEach(tr=>tr.classList.toggle("cur",tr.dataset.k===st.g1+st.g2+st.g3));
+}
+document.querySelectorAll(".game button").forEach(bt=>bt.onclick=()=>{st[bt.closest(".game").dataset.g]=bt.dataset.v;board()});
+const nm={SHE:"Sheepy wins",EGB:"Egbukulation wins",SIR:"SIR wins",TID:"tidepods win",BOO:"Booger wins","2B":"2 Balls win"};
+const tb=document.querySelector("#tbl tbody");
+for(const a of["SHE","EGB"])for(const b of["SIR","TID"])for(const c of["BOO","2B"]){
+  const s={g1:a,g2:b,g3:c},r=calc(s);
+  const tr=document.createElement("tr");tr.className="sc";tr.tabIndex=0;tr.dataset.k=a+b+c;
+  tr.innerHTML=`<td>${nm[a]}</td><td>${nm[b]}</td><td>${nm[c]}</td><td>${r.r.slice(0,2).map(x=>`<span class="tag${r.tie?" pf":""}">${T[x.k].n} (${x.w}-${x.l})</span>`).join("")}</td>`;
+  const go=()=>{Object.assign(st,s);board();document.getElementById("board").scrollIntoView({block:"center",behavior:"smooth"})};
+  tr.onclick=go;tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};
+  tb.appendChild(tr);
+}
+board();
+</script>
+</body>
+</html>
